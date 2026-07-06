@@ -22,7 +22,7 @@ export default function Admin() {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/projects');
+      const res = await fetch('https://final-portfolio-beryl-two.vercel.app/api/projects');
       const data = await res.json();
       setProjects(data);
     } catch (err) { console.error("Error fetching projects:", err); }
@@ -30,7 +30,7 @@ export default function Admin() {
 
   const fetchSkills = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/skills');
+      const res = await fetch('https://final-portfolio-beryl-two.vercel.app/api/skills');
       const data = await res.json();
       setSkills(data);
     } catch (err) { console.error("Error fetching skills:", err); }
@@ -38,7 +38,7 @@ export default function Admin() {
 
   const fetchProfile = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/profile');
+      const res = await fetch('https://final-portfolio-beryl-two.vercel.app/api/profile');
       const data = await res.json();
       if (data && Object.keys(data).length > 0) {
         setProfile(data);
@@ -48,7 +48,7 @@ export default function Admin() {
 
   const fetchStats = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/analytics/stats');
+      const res = await fetch('https://final-portfolio-beryl-two.vercel.app/api/analytics/stats');
       const data = await res.json();
       setStats(data);
     } catch (err) { console.error("Error fetching stats:", err); }
@@ -56,7 +56,7 @@ export default function Admin() {
 
   const fetchHighlights = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/highlights');
+      const res = await fetch('https://final-portfolio-beryl-two.vercel.app/api/highlights');
       const data = await res.json();
       setHighlights(data);
     } catch (err) { console.error("Error fetching highlights:", err); }
@@ -65,7 +65,7 @@ export default function Admin() {
   const handleDeleteProject = async (id) => {
     if(!confirm("Are you sure you want to delete this project?")) return;
     try {
-      await fetch(`http://localhost:5000/api/projects/${id}`, { method: 'DELETE' });
+      await fetch(`https://final-portfolio-beryl-two.vercel.app/api/projects/${id}`, { method: 'DELETE' });
       fetchProjects();
     } catch (err) { console.error("Error deleting project:", err); }
   };
@@ -86,7 +86,7 @@ export default function Admin() {
       tags: formData.get('tags') ? formData.get('tags').split(',').map(t => t.trim()) : [],
     };
     try {
-      await fetch('http://localhost:5000/api/projects', {
+      await fetch('https://final-portfolio-beryl-two.vercel.app/api/projects', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newProject)
@@ -99,14 +99,14 @@ export default function Admin() {
   const handleDeleteSkill = async (id) => {
     if(!confirm("Are you sure you want to delete this skill?")) return;
     try {
-      await fetch(`http://localhost:5000/api/skills/${id}`, { method: 'DELETE' });
+      await fetch(`https://final-portfolio-beryl-two.vercel.app/api/skills/${id}`, { method: 'DELETE' });
       fetchSkills();
     } catch (err) { console.error("Error deleting skill:", err); }
   };
 
   const handleToggleSkillVisibility = async (id, currentVisibility) => {
     try {
-      await fetch(`http://localhost:5000/api/skills/${id}`, {
+      await fetch(`https://final-portfolio-beryl-two.vercel.app/api/skills/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ is_visible: !currentVisibility })
@@ -128,7 +128,7 @@ export default function Admin() {
       description: formData.get('description')
     };
     try {
-      await fetch('http://localhost:5000/api/skills', {
+      await fetch('https://final-portfolio-beryl-two.vercel.app/api/skills', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newSkill)
@@ -141,7 +141,7 @@ export default function Admin() {
   const handleDeleteHighlight = async (id) => {
     if(!confirm("Are you sure you want to delete this highlight?")) return;
     try {
-      await fetch(`http://localhost:5000/api/highlights/${id}`, { method: 'DELETE' });
+      await fetch(`https://final-portfolio-beryl-two.vercel.app/api/highlights/${id}`, { method: 'DELETE' });
       fetchHighlights();
     } catch (err) { console.error("Error deleting highlight:", err); }
   };
@@ -156,7 +156,7 @@ export default function Admin() {
       color: formData.get('color')
     };
     try {
-      await fetch('http://localhost:5000/api/highlights', {
+      await fetch('https://final-portfolio-beryl-two.vercel.app/api/highlights', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newHighlight)
@@ -168,7 +168,7 @@ export default function Admin() {
 
   const handleUpdateProfile = async () => {
     try {
-      await fetch('http://localhost:5000/api/profile', {
+      await fetch('https://final-portfolio-beryl-two.vercel.app/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(profile)
@@ -185,7 +185,7 @@ export default function Admin() {
     formData.append('image', file);
 
     try {
-      const res = await fetch('http://localhost:5000/api/upload', {
+      const res = await fetch('https://final-portfolio-beryl-two.vercel.app/api/upload', {
         method: 'POST',
         body: formData
       });
@@ -194,7 +194,7 @@ export default function Admin() {
         const updatedProfile = { ...profile, avatar_url: data.url };
         setProfile(updatedProfile);
         
-        await fetch('http://localhost:5000/api/profile', {
+        await fetch('https://final-portfolio-beryl-two.vercel.app/api/profile', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(updatedProfile)
@@ -210,7 +210,7 @@ export default function Admin() {
     const updatedProfile = { ...profile, avatar_url: "" };
     setProfile(updatedProfile);
     try {
-      await fetch('http://localhost:5000/api/profile', {
+      await fetch('https://final-portfolio-beryl-two.vercel.app/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updatedProfile)

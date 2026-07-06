@@ -7,7 +7,7 @@ export default function Skills() {
   const [skills, setSkills] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/skills')
+    fetch('https://final-portfolio-beryl-two.vercel.app/api/skills')
       .then(res => res.json())
       .then(data => {
         setSkills(data.filter(s => s.is_visible !== false));

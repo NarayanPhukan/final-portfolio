@@ -7,22 +7,22 @@ export default function Home() {
   const [highlights, setHighlights] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/profile')
+    fetch('https://final-portfolio-beryl-two.vercel.app/api/profile')
       .then(res => res.json())
       .then(data => setProfile(data))
       .catch(console.error);
       
-    fetch('http://localhost:5000/api/projects')
+    fetch('https://final-portfolio-beryl-two.vercel.app/api/projects')
       .then(res => res.json())
       .then(data => setProjects(data.slice(0, 3)))
       .catch(console.error);
 
-    fetch('http://localhost:5000/api/skills')
+    fetch('https://final-portfolio-beryl-two.vercel.app/api/skills')
       .then(res => res.json())
       .then(data => setSkills(data.filter(s => s.is_visible).slice(0, 8)))
       .catch(console.error);
 
-    fetch('http://localhost:5000/api/highlights')
+    fetch('https://final-portfolio-beryl-two.vercel.app/api/highlights')
       .then(res => res.json())
       .then(data => setHighlights(data))
       .catch(console.error);

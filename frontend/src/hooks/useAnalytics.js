@@ -23,7 +23,7 @@ export const useAnalytics = () => {
 
     const trackPageView = async () => {
       try {
-        await fetch('http://localhost:5000/api/analytics/track', {
+        await fetch('https://final-portfolio-beryl-two.vercel.app/api/analytics/track', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -47,7 +47,7 @@ export const useAnalytics = () => {
 export const trackEvent = async (eventType, eventData = {}) => {
   try {
     const sessionId = sessionStorage.getItem('analytics_session_id') || 'unknown';
-    await fetch('http://localhost:5000/api/analytics/track', {
+    await fetch('https://final-portfolio-beryl-two.vercel.app/api/analytics/track', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
